@@ -11,10 +11,10 @@
     />
     <link rel="stylesheet" href="./dist/output.css" />
   </head>
-  <body>
+  <body class="home-page">
     <!-- +++++++++++++++++++++++   NAVBAR +++++++++++++++++++++++ -->
     <nav class="navbar" aria-label="Main Navigation">
-      <a href="#" class="brand" aria-label="QuickCart Home">
+      <a href="./index.html" class="brand" aria-label="QuickCart Home">
         <img src="../images/logo.svg" alt="QuickCart" class="logo" />
       </a>
 
@@ -23,8 +23,8 @@
       </button>
 
       <ul class="nav-links" id="nav-menu">
-        <li><a href="#">Home</a></li>
-        <li><a href="#">Shop</a></li>
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./shop.html">Shop</a></li>
         <li><a href="#">Contact</a></li>
       </ul>
 
@@ -371,6 +371,33 @@
         </div>
       </section>
       <!-- +++++++++++++++++++++++ END FEATURED PRODUCTS +++++++++++++++++++++++ -->
+
+      <!-- +++++++++++++++++++++++ NEWSLETTER SIGNUP +++++++++++++++++++++++ -->
+      <section class="newsletter" aria-label="Newsletter Signup">
+        <div class="newsletter-container">
+          <div class="newsletter-content">
+            <h2>Stay Updated</h2>
+            <p>
+              Subscribe to our newsletter and get exclusive deals and updates
+              directly to your inbox.
+            </p>
+          </div>
+          <form
+            class="newsletter-form"
+            aria-label="Newsletter subscription form"
+          >
+            <input
+              type="email"
+              class="newsletter-input"
+              placeholder="Enter your email"
+              aria-label="Email address"
+              required
+            />
+            <button type="submit" class="newsletter-btn">Subscribe</button>
+          </form>
+        </div>
+      </section>
+      <!-- +++++++++++++++++++++++ END NEWSLETTER SIGNUP +++++++++++++++++++++++ -->
     </main>
 
     <!-- +++++++++++++++++++++++ FOOTER +++++++++++++++++++++++ -->
@@ -387,8 +414,8 @@
         <div class="footer-section">
           <h3>Links</h3>
           <ul class="footer-links">
-            <li><a href="#">Home</a></li>
-            <li><a href="#">Shop</a></li>
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./shop.html">Shop</a></li>
             <li><a href="#">Contact</a></li>
             <li><a href="#">Privacy</a></li>
           </ul>

@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuickCart Shop</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="./dist/output.css" />
+  </head>
+  <body class="shop-page">
+    <nav class="navbar" aria-label="Main Navigation">
+      <a href="./index.html" class="brand" aria-label="QuickCart Home">
+        <img src="../images/logo.svg" alt="QuickCart" class="logo" />
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./shop.html">Shop</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+
+      <label
+        class="theme-switch"
+        for="theme-toggle"
+        aria-label="Toggle dark mode"
+      >
+        <input type="checkbox" id="theme-toggle" />
+        <i class="fa-solid fa-sun theme-icon" aria-hidden="true"></i>
+      </label>
+    </nav>
+
+    <main>
+      <section class="shop-header" aria-label="Products Header">
+        <div class="shop-breadcrumb" aria-label="Breadcrumb">
+          <a href="./index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Shop</span>
+        </div>
+        <h1>Products</h1>
+        <p>Explore everyday essentials, trending picks, and premium finds.</p>
+      </section>
+
+      <section class="shop-toolbar" aria-label="Search and Sorting">
+        <form class="shop-search" aria-label="Search products">
+          <label for="product-search" class="shop-visually-hidden"
+            >Search products</label
+          >
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input
+            id="product-search"
+            type="search"
+            placeholder="Search products"
+            aria-label="Search products"
+          />
+        </form>
+
+        <div class="shop-sort">
+          <label for="sort-products">Sort by</label>
+          <select id="sort-products" aria-label="Sort products">
+            <option>Popularity</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+            <option>Newest</option>
+            <option>Top Rated</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="shop-layout" aria-label="Products and Filters">
+        <aside class="shop-filters" aria-label="Filters Sidebar">
+          <div class="filter-card">
+            <h2>Price Range</h2>
+            <div class="filter-price">
+              <input
+                type="range"
+                min="10"
+                max="500"
+                value="220"
+                aria-label="Price range"
+              />
+              <div class="filter-price-values">
+                <span>$10</span>
+                <span>$220</span>
+                <span>$500</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-card">
+            <h2>Category</h2>
+            <ul class="filter-list" aria-label="Categories">
+              <li>
+                <label><input type="checkbox" /> Electronics</label>
+              </li>
+              <li>
+                <label><input type="checkbox" /> Fashion</label>
+              </li>
+              <li>
+                <label><input type="checkbox" /> Home & Kitchen</label>
+              </li>
+              <li>
+                <label><input type="checkbox" /> Beauty</label>
+              </li>
+              <li>
+                <label><input type="checkbox" /> Sports</label>
+              </li>
+            </ul>
+          </div>
+
+          <div class="filter-card">
+            <h2>Rating</h2>
+            <ul class="filter-list" aria-label="Ratings">
+              <li>
+                <label><input type="radio" name="rating" /> 4 stars & up</label>
+              </li>
+              <li>
+                <label><input type="radio" name="rating" /> 3 stars & up</label>
+              </li>
+              <li>
+                <label><input type="radio" name="rating" /> 2 stars & up</label>
+              </li>
+              <li>
+                <label><input type="radio" name="rating" /> 1 star & up</label>
+              </li>
+            </ul>
+          </div>
+
+          <div class="filter-card">
+            <h2>Availability</h2>
+            <ul class="filter-list" aria-label="Availability">
+              <li>
+                <label><input type="checkbox" /> In Stock</label>
+              </li>
+              <li>
+                <label><input type="checkbox" /> On Sale</label>
+              </li>
+              <li>
+                <label><input type="checkbox" /> New Arrival</label>
+              </li>
+            </ul>
+          </div>
+        </aside>
+
+        <div class="shop-products-wrapper">
+          <div class="shop-product-grid" aria-label="Product Grid">
+            <article class="shop-product-card">
+              <button class="product-wishlist-btn" type="button" aria-label="Add to wishlist">
+                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+              </button>
+              <a href="#" aria-label="Wireless Earbuds">
+                <img
+                  src="https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=800&q=80"
+                  alt="Wireless Earbuds"
+                />
+                <div class="shop-product-content">
+                  <h3>Wireless Earbuds</h3>
+                  <div class="shop-product-meta">
+                    <span class="shop-product-price">$49.99</span>
+                    <span class="shop-product-old-price">$69.99</span>
+                  </div>
+                  <div
+                    class="shop-product-rating"
+                    aria-label="4.6 out of 5 stars"
+                  >
+                    <i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star-half-stroke"></i>
+                    <span>4.6</span>
+                  </div>
+                </div>
+              </a>
+              <button type="button" class="product-buy-btn">Buy Now</button>
+            </article>
+
+            <article class="shop-product-card">
+              <button class="product-wishlist-btn" type="button" aria-label="Add to wishlist">
+                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+              </button>
+              <a href="#" aria-label="Portable Blender">
+                <img
+                  src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80"
+                  alt="Portable Blender"
+                />
+                <div class="shop-product-content">
+                  <h3>Portable Blender</h3>
+                  <div class="shop-product-meta">
+                    <span class="shop-product-price">$34.99</span>
+                    <span class="shop-product-old-price">$44.99</span>
+                  </div>
+                  <div
+                    class="shop-product-rating"
+                    aria-label="4.4 out of 5 stars"
+                  >
+                    <i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-regular fa-star"></i>
+                    <span>4.4</span>
+                  </div>
+                </div>
+              </a>
+              <button type="button" class="product-buy-btn">Buy Now</button>
+            </article>
+
+            <article class="shop-product-card">
+              <button class="product-wishlist-btn" type="button" aria-label="Add to wishlist">
+                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+              </button>
+              <a href="#" aria-label="Leather Wallet">
+                <img
+                  src="https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=80"
+                  alt="Leather Wallet"
+                />
+                <div class="shop-product-content">
+                  <h3>Leather Wallet</h3>
+                  <div class="shop-product-meta">
+                    <span class="shop-product-price">$24.99</span>
+                    <span class="shop-product-old-price">$32.99</span>
+                  </div>
+                  <div
+                    class="shop-product-rating"
+                    aria-label="4.5 out of 5 stars"
+                  >
+                    <i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-regular fa-star"></i>
+                    <span>4.5</span>
+                  </div>
+                </div>
+              </a>
+              <button type="button" class="product-buy-btn">Buy Now</button>
+            </article>
+
+            <article class="shop-product-card">
+              <button class="product-wishlist-btn" type="button" aria-label="Add to wishlist">
+                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+              </button>
+              <a href="#" aria-label="Desk Organizer">
+                <img
+                  src="https://images.unsplash.com/photo-1588702547923-7093a6c3ba33?auto=format&fit=crop&w=800&q=80"
+                  alt="Desk Organizer"
+                />
+                <div class="shop-product-content">
+                  <h3>Desk Organizer</h3>
+                  <div class="shop-product-meta">
+                    <span class="shop-product-price">$21.99</span>
+                    <span class="shop-product-old-price">$29.99</span>
+                  </div>
+                  <div
+                    class="shop-product-rating"
+                    aria-label="4.3 out of 5 stars"
+                  >
+                    <i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-regular fa-star"></i>
+                    <span>4.3</span>
+                  </div>
+                </div>
+              </a>
+              <button type="button" class="product-buy-btn">Buy Now</button>
+            </article>
+
+            <article class="shop-product-card">
+              <button class="product-wishlist-btn" type="button" aria-label="Add to wishlist">
+                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+              </button>
+              <a href="#" aria-label="Travel Backpack">
+                <img
+                  src="https://images.unsplash.com/photo-1581605405669-fcdf81165afa?auto=format&fit=crop&w=800&q=80"
+                  alt="Travel Backpack"
+                />
+                <div class="shop-product-content">
+                  <h3>Travel Backpack</h3>
+                  <div class="shop-product-meta">
+                    <span class="shop-product-price">$54.99</span>
+                    <span class="shop-product-old-price">$74.99</span>
+                  </div>
+                  <div
+                    class="shop-product-rating"
+                    aria-label="4.7 out of 5 stars"
+                  >
+                    <i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star-half-stroke"></i>
+                    <span>4.7</span>
+                  </div>
+                </div>
+              </a>
+              <button type="button" class="product-buy-btn">Buy Now</button>
+            </article>
+
+            <article class="shop-product-card">
+              <button class="product-wishlist-btn" type="button" aria-label="Add to wishlist">
+                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+              </button>
+              <a href="#" aria-label="Skin Serum">
+                <img
+                  src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80"
+                  alt="Skin Serum"
+                />
+                <div class="shop-product-content">
+                  <h3>Skin Serum</h3>
+                  <div class="shop-product-meta">
+                    <span class="shop-product-price">$27.99</span>
+                    <span class="shop-product-old-price">$37.99</span>
+                  </div>
+                  <div
+                    class="shop-product-rating"
+                    aria-label="4.5 out of 5 stars"
+                  >
+                    <i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-regular fa-star"></i>
+                    <span>4.5</span>
+                  </div>
+                </div>
+              </a>
+              <button type="button" class="product-buy-btn">Buy Now</button>
+            </article>
+
+            <article class="shop-product-card">
+              <button class="product-wishlist-btn" type="button" aria-label="Add to wishlist">
+                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+              </button>
+              <a href="#" aria-label="Yoga Mat">
+                <img
+                  src="https://images.unsplash.com/photo-1599447421416-3414500d18a5?auto=format&fit=crop&w=800&q=80"
+                  alt="Yoga Mat"
+                />
+                <div class="shop-product-content">
+                  <h3>Yoga Mat</h3>
+                  <div class="shop-product-meta">
+                    <span class="shop-product-price">$31.99</span>
+                    <span class="shop-product-old-price">$41.99</span>
+                  </div>
+                  <div
+                    class="shop-product-rating"
+                    aria-label="4.6 out of 5 stars"
+                  >
+                    <i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star-half-stroke"></i>
+                    <span>4.6</span>
+                  </div>
+                </div>
+              </a>
+              <button type="button" class="product-buy-btn">Buy Now</button>
+            </article>
+
+            <article class="shop-product-card">
+              <button class="product-wishlist-btn" type="button" aria-label="Add to wishlist">
+                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+              </button>
+              <a href="#" aria-label="Smart Lamp">
+                <img
+                  src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80"
+                  alt="Smart Lamp"
+                />
+                <div class="shop-product-content">
+                  <h3>Smart Lamp</h3>
+                  <div class="shop-product-meta">
+                    <span class="shop-product-price">$42.99</span>
+                    <span class="shop-product-old-price">$59.99</span>
+                  </div>
+                  <div
+                    class="shop-product-rating"
+                    aria-label="4.4 out of 5 stars"
+                  >
+                    <i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-regular fa-star"></i>
+                    <span>4.4</span>
+                  </div>
+                </div>
+              </a>
+              <button type="button" class="product-buy-btn">Buy Now</button>
+            </article>
+
+            <article class="shop-product-card">
+              <button class="product-wishlist-btn" type="button" aria-label="Add to wishlist">
+                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+              </button>
+              <a href="#" aria-label="Ceramic Mug Set">
+                <img
+                  src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80"
+                  alt="Ceramic Mug Set"
+                />
+                <div class="shop-product-content">
+                  <h3>Ceramic Mug Set</h3>
+                  <div class="shop-product-meta">
+                    <span class="shop-product-price">$18.99</span>
+                    <span class="shop-product-old-price">$25.99</span>
+                  </div>
+                  <div
+                    class="shop-product-rating"
+                    aria-label="4.3 out of 5 stars"
+                  >
+                    <i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-regular fa-star"></i>
+                    <span>4.3</span>
+                  </div>
+                </div>
+              </a>
+              <button type="button" class="product-buy-btn">Buy Now</button>
+            </article>
+
+            <article class="shop-product-card">
+              <button class="product-wishlist-btn" type="button" aria-label="Add to wishlist">
+                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+              </button>
+              <a href="#" aria-label="Minimal Sneakers">
+                <img
+                  src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80"
+                  alt="Minimal Sneakers"
+                />
+                <div class="shop-product-content">
+                  <h3>Minimal Sneakers</h3>
+                  <div class="shop-product-meta">
+                    <span class="shop-product-price">$69.99</span>
+                    <span class="shop-product-old-price">$89.99</span>
+                  </div>
+                  <div
+                    class="shop-product-rating"
+                    aria-label="4.8 out of 5 stars"
+                  >
+                    <i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star-half-stroke"></i>
+                    <span>4.8</span>
+                  </div>
+                </div>
+              </a>
+              <button type="button" class="product-buy-btn">Buy Now</button>
+            </article>
+
+            <article class="shop-product-card">
+              <button class="product-wishlist-btn" type="button" aria-label="Add to wishlist">
+                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+              </button>
+              <a href="#" aria-label="Power Bank 20000mAh">
+                <img
+                  src="https://images.unsplash.com/photo-1586953208448-b95a79798f07?auto=format&fit=crop&w=800&q=80"
+                  alt="Power Bank"
+                />
+                <div class="shop-product-content">
+                  <h3>Power Bank 20000mAh</h3>
+                  <div class="shop-product-meta">
+                    <span class="shop-product-price">$39.99</span>
+                    <span class="shop-product-old-price">$52.99</span>
+                  </div>
+                  <div
+                    class="shop-product-rating"
+                    aria-label="4.6 out of 5 stars"
+                  >
+                    <i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star-half-stroke"></i>
+                    <span>4.6</span>
+                  </div>
+                </div>
+              </a>
+              <button type="button" class="product-buy-btn">Buy Now</button>
+            </article>
+
+            <article class="shop-product-card">
+              <button class="product-wishlist-btn" type="button" aria-label="Add to wishlist">
+                <i class="fa-regular fa-heart" aria-hidden="true"></i>
+              </button>
+              <a href="#" aria-label="Summer Sunglasses">
+                <img
+                  src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=80"
+                  alt="Summer Sunglasses"
+                />
+                <div class="shop-product-content">
+                  <h3>Summer Sunglasses</h3>
+                  <div class="shop-product-meta">
+                    <span class="shop-product-price">$22.99</span>
+                    <span class="shop-product-old-price">$31.99</span>
+                  </div>
+                  <div
+                    class="shop-product-rating"
+                    aria-label="4.4 out of 5 stars"
+                  >
+                    <i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-solid fa-star"></i
+                    ><i class="fa-regular fa-star"></i>
+                    <span>4.4</span>
+                  </div>
+                </div>
+              </a>
+              <button type="button" class="product-buy-btn">Buy Now</button>
+            </article>
+          </div>
+
+          <nav class="shop-pagination" aria-label="Pagination">
+            <a href="#" class="page-btn">Prev</a>
+            <a href="#" class="page-btn active" aria-current="page">1</a>
+            <a href="#" class="page-btn">2</a>
+            <a href="#" class="page-btn">3</a>
+            <a href="#" class="page-btn">Next</a>
+          </nav>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" aria-label="Site Footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>About</h3>
+          <p>
+            QuickCart is your go-to shopping platform for fast, easy, and
+            reliable service.
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h3>Links</h3>
+          <ul class="footer-links">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./shop.html">Shop</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Privacy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3>Follow</h3>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"
+              ><i class="fa-brands fa-facebook"></i
+            ></a>
+            <a href="#" aria-label="Twitter"
+              ><i class="fa-brands fa-twitter"></i
+            ></a>
+            <a href="#" aria-label="Instagram"
+              ><i class="fa-brands fa-instagram"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 QuickCart. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
+
+

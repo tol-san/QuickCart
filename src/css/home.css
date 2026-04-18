@@ -1,4 +1,12 @@
 @layer components {
+  .home-page .navbar,
+  .home-page main,
+  .home-page .footer {
+    width: min(100%, 1200px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
   .categories {
     @apply py-8;
   }
@@ -31,11 +39,18 @@
     aspect-ratio: 1 / 1;
     flex: 0 0 110px;
     box-shadow: var(--shadow-sm);
+    transition-duration: 220ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .category-card:hover {
+    @apply -translate-y-1;
     box-shadow: var(--shadow-md);
     border-color: var(--color-primary);
+  }
+
+  .category-card:hover h2 {
+    color: var(--color-primary);
   }
 
   .category-card a {
@@ -44,15 +59,15 @@
   }
 
   .category-card img {
-    @apply block w-full transition-transform;
+    @apply block w-full transition-all;
     height: 70%;
     object-fit: cover;
-    transition-duration: var(--transition-base);
-    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 220ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .category-card:hover img {
-    @apply scale-110;
+    @apply brightness-95;
   }
 
   .category-card h2 {
@@ -129,12 +144,18 @@
     background: var(--color-bg-subtle);
     border-color: var(--color-border);
     box-shadow: var(--shadow-sm);
+    transition-duration: 220ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .featured-product-card:hover {
     @apply -translate-y-1;
-    box-shadow: var(--shadow-md);
+    box-shadow: 0 10px 20px rgba(34, 197, 94, 0.18);
     border-color: var(--color-primary);
+  }
+
+  .featured-product-card:hover .featured-product-content h3 {
+    color: var(--color-primary);
   }
 
   .featured-product-card a {
@@ -143,15 +164,15 @@
   }
 
   .featured-product-card img {
-    @apply block w-full transition-transform;
+    @apply block w-full transition-all;
     height: 160px;
     object-fit: cover;
-    transition-duration: var(--transition-base);
-    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 220ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .featured-product-card:hover img {
-    @apply scale-110;
+    @apply brightness-95;
   }
 
   .featured-product-content {
@@ -208,13 +229,110 @@
   .product-buy-btn {
     @apply w-full mt-auto bg-blue-500 text-white px-3 py-1 rounded border-none cursor-pointer transition-colors font-semibold text-sm;
     background: var(--color-primary);
+    transition-duration: 220ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .product-buy-btn:hover {
-    @apply opacity-90;
+    @apply -translate-y-0.5;
+    background: var(--color-primary-hover);
+    box-shadow: var(--shadow-md);
+  }
+
+  .newsletter {
+    @apply py-12 px-8;
+    background: linear-gradient(
+      135deg,
+      var(--color-bg-subtle),
+      var(--color-bg-base)
+    );
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .newsletter-container {
+    @apply max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-8;
+  }
+
+  .newsletter-content {
+    @apply flex-1 flex-shrink-0;
+  }
+
+  .newsletter-content h2 {
+    @apply m-0 mb-3 text-3xl font-bold;
+    color: var(--color-text-base);
+  }
+
+  .newsletter-content p {
+    @apply m-0 text-base max-w-sm;
+    color: var(--color-text-muted);
+  }
+
+  .newsletter-form {
+    @apply flex-1 flex flex-col sm:flex-row gap-3 w-full lg:w-auto;
+  }
+
+  .newsletter-input {
+    @apply flex-1 px-4 py-3 rounded border text-base transition-all;
+    background: var(--color-bg-base);
+    border-color: var(--color-border);
+    color: var(--color-text-base);
+    min-width: 250px;
+  }
+
+  .newsletter-input::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  .newsletter-input:focus {
+    @apply outline-none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+  }
+
+  .newsletter-btn {
+    @apply px-8 py-3 rounded font-semibold border-none cursor-pointer transition-all text-base whitespace-nowrap;
+    background: var(--color-primary);
+    color: white;
+    transition-duration: 220ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .newsletter-btn:hover {
+    background: var(--color-primary-hover);
+    @apply -translate-y-0.5;
+    box-shadow: var(--shadow-md);
   }
 
   @media (max-width: 768px) {
+    .newsletter {
+      @apply py-8 px-4;
+    }
+
+    .newsletter-container {
+      @apply flex-col;
+    }
+
+    .newsletter-content {
+      @apply text-center;
+    }
+
+    .newsletter-content p {
+      @apply max-w-full;
+    }
+
+    .newsletter-form {
+      @apply w-full flex-col;
+    }
+
+    .newsletter-input {
+      @apply w-full;
+    }
+
+    .newsletter-btn {
+      @apply w-full;
+    }
+
     .featured-products {
       @apply py-4;
     }
