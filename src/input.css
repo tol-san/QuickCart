@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./css/navbar.css";
+@import "./css/footer.css";
 
 @variant dark (&:where(.dark, .dark *));
 
