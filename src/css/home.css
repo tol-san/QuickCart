@@ -1,100 +1,85 @@
 @layer components {
   .categories {
-    padding: var(--space-8) 0;
+    @apply py-8;
   }
 
   .categories-header {
-    margin-bottom: var(--space-8);
-    text-align: left;
+    @apply mb-8 text-left;
   }
 
   .categories-header h1 {
-    margin-bottom: var(--space-2);
+    @apply mb-2 font-bold;
+    margin: 0;
     color: var(--color-text-base);
     font-size: clamp(1.75rem, 2vw + 1rem, 2.5rem);
   }
 
   .categories-header p {
-    margin: 0;
+    @apply m-0 text-lg;
     color: var(--color-text-muted);
-    font-size: var(--font-size-lg);
   }
 
   .categories-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    align-items: stretch;
-    gap: var(--space-2);
-    margin: 0;
-    padding: 0;
+    @apply flex flex-wrap justify-start items-stretch gap-2 m-0 p-0;
   }
 
   .category-card {
-    position: relative;
-    overflow: hidden;
-    border-radius: var(--radius-md);
+    @apply relative overflow-hidden rounded-md border transition-all;
     background: var(--color-bg-subtle);
-    border: 1px solid var(--color-border);
+    border-color: var(--color-border);
     width: 110px;
     aspect-ratio: 1 / 1;
     flex: 0 0 110px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .category-card:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-primary);
   }
 
   .category-card a {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    text-decoration: none;
+    @apply flex flex-col h-full no-underline;
     color: var(--color-text-base);
   }
 
   .category-card img {
-    display: block;
-    width: 100%;
+    @apply block w-full transition-transform;
     height: 70%;
     object-fit: cover;
-    transition: transform var(--transition-base);
+    transition-duration: var(--transition-base);
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .category-card:hover img {
-    transform: scale(1.05);
+    @apply scale-110;
   }
 
   .category-card h2 {
-    margin: 0;
-    padding: var(--space-2) var(--space-4);
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: var(--font-size-base);
-    font-weight: var(--font-weight-bold);
+    @apply m-0 p-2 pl-4 pr-4 flex-1 flex items-center justify-center text-base font-bold text-center;
     color: var(--color-text-base);
-    text-align: center;
   }
 
   @media (max-width: 768px) {
     .categories {
-      padding: var(--space-4) 0;
+      @apply py-4;
     }
 
     .categories-header {
-      margin-bottom: var(--space-4);
+      @apply mb-4;
     }
 
     .categories-header h1 {
-      margin-bottom: var(--space-1);
+      @apply mb-1;
       font-size: 1.5rem;
     }
 
     .categories-header p {
-      font-size: var(--font-size-base);
+      @apply text-base;
     }
 
     .categories-grid {
-      justify-content: flex-start;
-      gap: var(--space-2);
+      @apply justify-start gap-2;
     }
 
     .category-card {
@@ -105,13 +90,169 @@
 
   @media (max-width: 640px) {
     .categories-grid {
-      justify-content: flex-start;
-      gap: var(--space-2);
+      @apply justify-start gap-2;
     }
 
     .category-card {
       width: 88px;
       flex-basis: 88px;
+    }
+  }
+
+  .featured-products {
+    @apply py-8;
+  }
+
+  .featured-products-header {
+    @apply mb-8 text-left;
+  }
+
+  .featured-products-header h2 {
+    @apply m-0 mb-2 font-bold;
+    color: var(--color-text-base);
+    font-size: clamp(1.5rem, 1.5vw + 1rem, 2.25rem);
+  }
+
+  .featured-products-header p {
+    @apply m-0 text-lg;
+    color: var(--color-text-muted);
+  }
+
+  .featured-products-list {
+    @apply flex flex-wrap justify-start gap-4 m-0 p-0;
+  }
+
+  .featured-product-card {
+    width: 220px;
+    flex: 0 0 220px;
+    @apply border rounded-md overflow-hidden relative transition-all;
+    background: var(--color-bg-subtle);
+    border-color: var(--color-border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .featured-product-card:hover {
+    @apply -translate-y-1;
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-primary);
+  }
+
+  .featured-product-card a {
+    @apply flex flex-col h-full no-underline;
+    color: var(--color-text-base);
+  }
+
+  .featured-product-card img {
+    @apply block w-full transition-transform;
+    height: 160px;
+    object-fit: cover;
+    transition-duration: var(--transition-base);
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .featured-product-card:hover img {
+    @apply scale-110;
+  }
+
+  .featured-product-content {
+    @apply flex flex-col gap-2 p-4;
+  }
+
+  .featured-product-content h3 {
+    @apply m-0 text-base font-bold;
+    color: var(--color-text-base);
+  }
+
+  .featured-product-meta {
+    @apply flex items-center gap-2 flex-wrap;
+  }
+
+  .featured-product-price {
+    @apply text-lg font-bold;
+    color: var(--color-primary);
+  }
+
+  .featured-product-old-price {
+    @apply text-sm line-through;
+    color: var(--color-text-muted);
+  }
+
+  .featured-product-rating {
+    @apply flex items-center gap-1 text-sm;
+    color: var(--color-warning);
+  }
+
+  .featured-product-rating span {
+    @apply ml-0.5;
+    color: var(--color-text-muted);
+  }
+
+  .product-wishlist-btn {
+    @apply absolute top-2 right-2 bg-white rounded-full border-none cursor-pointer transition-all z-10 flex items-center justify-center;
+    color: var(--color-text-muted);
+    width: 32px;
+    height: 32px;
+    padding: 4px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .product-wishlist-btn:hover {
+    @apply scale-110;
+    color: var(--color-error);
+  }
+
+  .product-wishlist-btn i {
+    font-size: 1rem;
+  }
+
+  .product-buy-btn {
+    @apply w-full mt-auto bg-blue-500 text-white px-3 py-1 rounded border-none cursor-pointer transition-colors font-semibold text-sm;
+    background: var(--color-primary);
+  }
+
+  .product-buy-btn:hover {
+    @apply opacity-90;
+  }
+
+  @media (max-width: 768px) {
+    .featured-products {
+      @apply py-4;
+    }
+
+    .featured-products-header {
+      @apply mb-4;
+    }
+
+    .featured-products-header p {
+      @apply text-base;
+    }
+
+    .featured-products-list {
+      @apply gap-3;
+    }
+
+    .featured-product-card {
+      width: 180px;
+      flex-basis: 180px;
+    }
+
+    .featured-product-card img {
+      height: 140px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .featured-product-card {
+      width: 160px;
+      flex-basis: 160px;
+    }
+
+    .featured-product-card img {
+      height: 130px;
+    }
+
+    .featured-product-content {
+      @apply p-2;
     }
   }
 }
