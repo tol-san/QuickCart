@@ -3,6 +3,8 @@
 @import "./css/footer.css";
 @import "./css/home.css";
 @import "./css/shop.css";
+@import "./css/product-detail.css";
+@import "./css/cart.css";
 
 @variant dark (&:where(.dark, .dark *));
 

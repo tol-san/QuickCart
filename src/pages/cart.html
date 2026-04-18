@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuickCart Shopping Cart</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="./dist/output.css" />
+  </head>
+  <body class="cart-page">
+    <nav class="navbar" aria-label="Main Navigation">
+      <a href="./index.html" class="brand" aria-label="QuickCart Home">
+        <img src="../images/logo.svg" alt="QuickCart" class="logo" />
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./shop.html">Shop</a></li>
+        <li><a href="./cart.html">Cart</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+
+      <label
+        class="theme-switch"
+        for="theme-toggle"
+        aria-label="Toggle dark mode"
+      >
+        <input type="checkbox" id="theme-toggle" />
+        <i class="fa-solid fa-sun theme-icon" aria-hidden="true"></i>
+      </label>
+    </nav>
+
+    <main>
+      <section class="cart-header" aria-label="Cart Header">
+        <div class="cart-breadcrumb" aria-label="Breadcrumb">
+          <a href="./index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="./shop.html">Shop</a>
+          <span aria-hidden="true">/</span>
+          <span>Cart</span>
+        </div>
+        <h1>Shopping Cart</h1>
+        <p>Review your items and proceed to checkout when you are ready.</p>
+      </section>
+
+      <section class="cart-layout" aria-label="Cart Layout">
+        <div class="cart-items" aria-label="Cart Items List">
+          <article class="cart-item-card">
+            <img
+              src="https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=800&q=80"
+              alt="Wireless Earbuds"
+            />
+            <div class="cart-item-content">
+              <h2>Wireless Earbuds Pro</h2>
+              <p class="cart-item-meta">Noise Cancelling | Black</p>
+              <p class="cart-item-price">$79.99</p>
+              <div class="cart-item-actions" aria-label="Quantity and remove">
+                <div class="qty-group" aria-label="Quantity">
+                  <button type="button" aria-label="Decrease quantity">
+                    -
+                  </button>
+                  <span aria-live="polite">1</span>
+                  <button type="button" aria-label="Increase quantity">
+                    +
+                  </button>
+                </div>
+                <button type="button" class="cart-remove-btn">Remove</button>
+              </div>
+            </div>
+            <p class="cart-item-subtotal" aria-label="Item subtotal">$79.99</p>
+          </article>
+
+          <article class="cart-item-card">
+            <img
+              src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80"
+              alt="Smart Watch"
+            />
+            <div class="cart-item-content">
+              <h2>Smart Watch Active</h2>
+              <p class="cart-item-meta">42mm | Silver</p>
+              <p class="cart-item-price">$49.99</p>
+              <div class="cart-item-actions" aria-label="Quantity and remove">
+                <div class="qty-group" aria-label="Quantity">
+                  <button type="button" aria-label="Decrease quantity">
+                    -
+                  </button>
+                  <span aria-live="polite">2</span>
+                  <button type="button" aria-label="Increase quantity">
+                    +
+                  </button>
+                </div>
+                <button type="button" class="cart-remove-btn">Remove</button>
+              </div>
+            </div>
+            <p class="cart-item-subtotal" aria-label="Item subtotal">$99.98</p>
+          </article>
+
+          <article class="cart-item-card">
+            <img
+              src="https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=800&q=80"
+              alt="Bluetooth Speaker"
+            />
+            <div class="cart-item-content">
+              <h2>Bluetooth Speaker Mini</h2>
+              <p class="cart-item-meta">Portable | Blue</p>
+              <p class="cart-item-price">$39.99</p>
+              <div class="cart-item-actions" aria-label="Quantity and remove">
+                <div class="qty-group" aria-label="Quantity">
+                  <button type="button" aria-label="Decrease quantity">
+                    -
+                  </button>
+                  <span aria-live="polite">1</span>
+                  <button type="button" aria-label="Increase quantity">
+                    +
+                  </button>
+                </div>
+                <button type="button" class="cart-remove-btn">Remove</button>
+              </div>
+            </div>
+            <p class="cart-item-subtotal" aria-label="Item subtotal">$39.99</p>
+          </article>
+        </div>
+
+        <aside class="cart-summary" aria-label="Cart Summary">
+          <h2>Order Summary</h2>
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span>$219.96</span>
+          </div>
+          <div class="summary-row">
+            <span>Estimated Tax</span>
+            <span>$21.99</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span>Free</span>
+          </div>
+          <div class="summary-row summary-total">
+            <span>Total</span>
+            <span>$241.95</span>
+          </div>
+
+          <form class="promo-form" aria-label="Promo code">
+            <label for="promo-code">Promo Code</label>
+            <div class="promo-input-row">
+              <input
+                id="promo-code"
+                type="text"
+                placeholder="Enter code"
+                aria-label="Promo code"
+              />
+              <button type="button">Apply</button>
+            </div>
+          </form>
+
+          <button type="button" class="checkout-btn">
+            Proceed to Checkout
+          </button>
+          <a href="./shop.html" class="continue-link">Continue Shopping</a>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="footer" aria-label="Site Footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>About</h3>
+          <p>
+            QuickCart is your go-to shopping platform for fast, easy, and
+            reliable service.
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h3>Links</h3>
+          <ul class="footer-links">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./shop.html">Shop</a></li>
+            <li><a href="./cart.html">Cart</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Privacy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3>Follow</h3>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"
+              ><i class="fa-brands fa-facebook"></i
+            ></a>
+            <a href="#" aria-label="Twitter"
+              ><i class="fa-brands fa-twitter"></i
+            ></a>
+            <a href="#" aria-label="Instagram"
+              ><i class="fa-brands fa-instagram"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 QuickCart. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
