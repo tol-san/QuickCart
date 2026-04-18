@@ -1,5 +1,5 @@
 @layer components {
-  .qc-navbar {
+  .navbar {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -9,7 +9,7 @@
     border-bottom: 1px solid var(--color-border);
   }
 
-  .qc-brand {
+  .brand {
     display: inline-flex;
     align-items: center;
     color: var(--color-text-base);
@@ -19,13 +19,13 @@
     text-decoration: none;
   }
 
-  .qc-logo {
+  .logo {
     display: block;
     width: auto;
     height: 36px;
   }
 
-  .qc-nav-links {
+  .nav-links {
     display: flex;
     align-items: center;
     gap: var(--space-4);
@@ -34,7 +34,7 @@
     list-style: none;
   }
 
-  .qc-nav-links a {
+  .nav-links a {
     color: var(--color-text-base);
     font-family: var(--font-family-base);
     font-size: var(--font-size-base);
@@ -42,11 +42,11 @@
     transition: color var(--transition-base);
   }
 
-  .qc-nav-links a:hover {
+  .nav-links a:hover {
     color: var(--color-primary);
   }
 
-  .qc-theme-switch {
+  .theme-switch {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -65,23 +65,23 @@
       background var(--transition-base);
   }
 
-  .qc-theme-switch .qc-theme-icon {
+  .theme-switch .theme-icon {
     font-size: 1rem;
     transition: color var(--transition-base);
   }
 
-  .qc-theme-switch .qc-theme-icon {
+  .theme-switch .theme-icon {
     color: var(--color-warning);
   }
 
-  .qc-theme-switch input {
+  .theme-switch input {
     position: absolute;
     opacity: 0;
     width: 0;
     height: 0;
   }
 
-  .qc-menu-toggle {
+  .menu-toggle {
     display: none;
     background: none;
     border: none;
@@ -92,19 +92,19 @@
     transition: color var(--transition-base);
   }
 
-  .qc-menu-toggle:hover {
+  .menu-toggle:hover {
     color: var(--color-primary-hover);
   }
 
   @media (max-width: 768px) {
-    .qc-navbar {
+    .navbar {
       flex-wrap: nowrap;
       gap: var(--space-2);
       padding: var(--space-4) var(--space-4);
       position: relative;
     }
 
-    .qc-menu-toggle {
+    .menu-toggle {
       display: flex;
       align-items: center;
       justify-content: center;
@@ -112,7 +112,7 @@
       order: 2;
     }
 
-    .qc-nav-links {
+    .nav-links {
       position: absolute;
       top: 100%;
       left: 0;
@@ -128,37 +128,38 @@
       z-index: 10;
     }
 
-    .qc-nav-links.active {
+    .nav-links.active {
       display: flex;
     }
 
-    .qc-nav-links li {
+    .nav-links li {
       width: 100%;
     }
 
-    .qc-nav-links a {
+    .nav-links a {
       display: block;
       padding: var(--space-2) 0;
     }
 
-    .qc-theme-switch {
+    .theme-switch {
       order: 3;
       margin-left: auto;
     }
   }
 
   @media (max-width: 640px) {
-    .qc-navbar {
+    .navbar {
       padding: var(--space-4) var(--space-4);
       gap: var(--space-4);
     }
 
-    .qc-logo {
+    .logo {
       height: 32px;
     }
 
-    .qc-nav-links {
+    .nav-links {
       padding: var(--space-4);
     }
   }
 }
+

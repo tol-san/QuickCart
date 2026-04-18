@@ -1,5 +1,5 @@
 @layer components {
-  .qc-footer {
+  .footer {
     margin-top: auto;
     background: var(--color-bg-subtle);
     border-top: 1px solid var(--color-border);
@@ -7,54 +7,54 @@
     color: var(--color-text-base);
   }
 
-  .qc-footer-content {
+  .footer-content {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: var(--space-8);
     margin-bottom: var(--space-8);
   }
 
-  .qc-footer-section h3 {
+  .footer-section h3 {
     margin: 0 0 var(--space-4) 0;
     font-size: var(--font-size-lg);
     font-weight: var(--font-weight-bold);
     color: var(--color-text-base);
   }
 
-  .qc-footer-section p {
+  .footer-section p {
     margin: 0;
     font-size: var(--font-size-base);
     color: var(--color-text-muted);
     line-height: var(--line-height-base);
   }
 
-  .qc-footer-links {
+  .footer-links {
     list-style: none;
     margin: 0;
     padding: 0;
   }
 
-  .qc-footer-links li {
+  .footer-links li {
     margin-bottom: var(--space-2);
   }
 
-  .qc-footer-links a {
+  .footer-links a {
     color: var(--color-text-muted);
     text-decoration: none;
     font-size: var(--font-size-base);
     transition: color var(--transition-base);
   }
 
-  .qc-footer-links a:hover {
+  .footer-links a:hover {
     color: var(--color-primary);
   }
 
-  .qc-social-links {
+  .social-links {
     display: flex;
     gap: var(--space-4);
   }
 
-  .qc-social-links a {
+  .social-links a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -69,13 +69,13 @@
       color var(--transition-base);
   }
 
-  .qc-social-links a:hover {
+  .social-links a:hover {
     background: var(--color-primary);
     color: var(--color-text-inverse);
     border-color: var(--color-primary);
   }
 
-  .qc-footer-bottom {
+  .footer-bottom {
     text-align: center;
     padding-top: var(--space-8);
     border-top: 1px solid var(--color-border);
@@ -83,23 +83,24 @@
     color: var(--color-text-muted);
   }
 
-  .qc-footer-bottom p {
+  .footer-bottom p {
     margin: 0;
   }
 
   @media (max-width: 640px) {
-    .qc-footer {
+    .footer {
       padding: var(--space-4);
     }
 
-    .qc-footer-content {
+    .footer-content {
       grid-template-columns: 1fr;
       gap: var(--space-4);
       margin-bottom: var(--space-4);
     }
 
-    .qc-footer-bottom {
+    .footer-bottom {
       padding-top: var(--space-4);
     }
   }
 }
+

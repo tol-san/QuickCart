@@ -1,0 +1,117 @@
+@layer components {
+  .categories {
+    padding: var(--space-8) 0;
+  }
+
+  .categories-header {
+    margin-bottom: var(--space-8);
+    text-align: left;
+  }
+
+  .categories-header h1 {
+    margin-bottom: var(--space-2);
+    color: var(--color-text-base);
+    font-size: clamp(1.75rem, 2vw + 1rem, 2.5rem);
+  }
+
+  .categories-header p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-lg);
+  }
+
+  .categories-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+  }
+
+  .category-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: var(--color-bg-subtle);
+    border: 1px solid var(--color-border);
+    width: 110px;
+    aspect-ratio: 1 / 1;
+    flex: 0 0 110px;
+  }
+
+  .category-card a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    text-decoration: none;
+    color: var(--color-text-base);
+  }
+
+  .category-card img {
+    display: block;
+    width: 100%;
+    height: 70%;
+    object-fit: cover;
+    transition: transform var(--transition-base);
+  }
+
+  .category-card:hover img {
+    transform: scale(1.05);
+  }
+
+  .category-card h2 {
+    margin: 0;
+    padding: var(--space-2) var(--space-4);
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-base);
+    text-align: center;
+  }
+
+  @media (max-width: 768px) {
+    .categories {
+      padding: var(--space-4) 0;
+    }
+
+    .categories-header {
+      margin-bottom: var(--space-4);
+    }
+
+    .categories-header h1 {
+      margin-bottom: var(--space-1);
+      font-size: 1.5rem;
+    }
+
+    .categories-header p {
+      font-size: var(--font-size-base);
+    }
+
+    .categories-grid {
+      justify-content: flex-start;
+      gap: var(--space-2);
+    }
+
+    .category-card {
+      width: 96px;
+      flex-basis: 96px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .categories-grid {
+      justify-content: flex-start;
+      gap: var(--space-2);
+    }
+
+    .category-card {
+      width: 88px;
+      flex-basis: 88px;
+    }
+  }
+}

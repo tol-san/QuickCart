@@ -1,6 +1,6 @@
 const root = document.documentElement;
 const toggle = document.getElementById("theme-toggle");
-const themeIcon = document.querySelector(".qc-theme-icon");
+const themeIcon = document.querySelector(".theme-icon");
 const savedTheme = localStorage.getItem("theme");
 const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
 const isDark = savedTheme ? savedTheme === "dark" : prefersDark;
@@ -45,3 +45,4 @@ if (menuToggle) {
     });
   });
 }
+

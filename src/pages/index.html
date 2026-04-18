@@ -13,40 +13,82 @@
   </head>
   <body>
     <!-- +++++++++++++++++++++++   NAVBAR +++++++++++++++++++++++ -->
-    <nav class="qc-navbar" aria-label="Main Navigation">
-      <a href="#" class="qc-brand" aria-label="QuickCart Home">
-        <img src="../images/logo.svg" alt="QuickCart" class="qc-logo" />
+    <nav class="navbar" aria-label="Main Navigation">
+      <a href="#" class="brand" aria-label="QuickCart Home">
+        <img src="../images/logo.svg" alt="QuickCart" class="logo" />
       </a>
 
-      <button class="qc-menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
         <i class="fa-solid fa-bars"></i>
       </button>
 
-      <ul class="qc-nav-links" id="nav-menu">
+      <ul class="nav-links" id="nav-menu">
         <li><a href="#">Home</a></li>
         <li><a href="#">Shop</a></li>
         <li><a href="#">Contact</a></li>
       </ul>
 
       <label
-        class="qc-theme-switch"
+        class="theme-switch"
         for="theme-toggle"
         aria-label="Toggle dark mode"
       >
         <input type="checkbox" id="theme-toggle" />
-        <i class="fa-solid fa-sun qc-theme-icon" aria-hidden="true"></i>
+        <i class="fa-solid fa-sun theme-icon" aria-hidden="true"></i>
       </label>
     </nav>
     <!-- +++++++++++++++++++++++ END NAVBAR +++++++++++++++++++++++ -->
 
     <main>
-      <h1>Welcome to QuickCart</h1>
+      <!-- +++++++++++++++++++++++ SHOP BY CATEGORY +++++++++++++++++++++++ -->
+      <section class="categories" aria-label="Shop by Category">
+        <div class="categories-header">
+          <p>Browse curated collections and find what you need faster.</p>
+        </div>
+
+        <div class="categories-grid">
+          <article class="category-card">
+            <a href="#" aria-label="Shop Electronics">
+              <img src="../images/electronics.png" alt="Electronics category" />
+              <h2>Electronics</h2>
+            </a>
+          </article>
+
+          <article class="category-card">
+            <a href="#" aria-label="Shop Fashion">
+              <img src="../images/fashion.png" alt="Fashion category" />
+              <h2>Fashion</h2>
+            </a>
+          </article>
+
+          <article class="category-card">
+            <a href="#" aria-label="Shop Home and Kitchen">
+              <img
+                src="../images/home-and-kitchen.png"
+                alt="Home and Kitchen category"
+              />
+              <h2>Kitchen</h2>
+            </a>
+          </article>
+
+          <article class="category-card">
+            <a href="#" aria-label="Shop Beauty and Personal Care">
+              <img
+                src="../images/beauty.png"
+                alt="Beauty and Personal Care category"
+              />
+              <h2>Beauty</h2>
+            </a>
+          </article>
+        </div>
+      </section>
+      <!-- +++++++++++++++++++++++ END SHOP BY CATEGORY +++++++++++++++++++++++ -->
     </main>
 
     <!-- +++++++++++++++++++++++ FOOTER +++++++++++++++++++++++ -->
-    <footer class="qc-footer" aria-label="Site Footer">
-      <div class="qc-footer-content">
-        <div class="qc-footer-section">
+    <footer class="footer" aria-label="Site Footer">
+      <div class="footer-content">
+        <div class="footer-section">
           <h3>About</h3>
           <p>
             QuickCart is your go-to shopping platform for fast, easy, and
@@ -54,9 +96,9 @@
           </p>
         </div>
 
-        <div class="qc-footer-section">
+        <div class="footer-section">
           <h3>Links</h3>
-          <ul class="qc-footer-links">
+          <ul class="footer-links">
             <li><a href="#">Home</a></li>
             <li><a href="#">Shop</a></li>
             <li><a href="#">Contact</a></li>
@@ -64,9 +106,9 @@
           </ul>
         </div>
 
-        <div class="qc-footer-section">
+        <div class="footer-section">
           <h3>Follow</h3>
-          <div class="qc-social-links">
+          <div class="social-links">
             <a href="#" aria-label="Facebook"
               ><i class="fa-brands fa-facebook"></i
             ></a>
@@ -80,7 +122,7 @@
         </div>
       </div>
 
-      <div class="qc-footer-bottom">
+      <div class="footer-bottom">
         <p>&copy; 2026 QuickCart. All rights reserved.</p>
       </div>
     </footer>
