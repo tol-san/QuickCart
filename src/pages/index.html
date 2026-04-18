@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuickCart</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="./dist/output.css" />
+  </head>
+  <body>
+    <nav class="qc-navbar" aria-label="Main Navigation">
+      <a href="#" class="qc-brand" aria-label="QuickCart Home">
+        <img src="../images/logo.svg" alt="QuickCart" class="qc-logo" />
+      </a>
+
+      <ul class="qc-nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Shop</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+
+      <label
+        class="qc-theme-switch"
+        for="theme-toggle"
+        aria-label="Toggle dark mode"
+      >
+        <input type="checkbox" id="theme-toggle" />
+        <i class="fa-solid fa-sun qc-theme-icon" aria-hidden="true"></i>
+      </label>
+    </nav>
+
+    <main>
+      <h1>Welcome to QuickCart</h1>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

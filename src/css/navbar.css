@@ -1,0 +1,97 @@
+@layer components {
+  .qc-navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-8);
+    background: var(--color-bg-subtle);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .qc-brand {
+    display: inline-flex;
+    align-items: center;
+    color: var(--color-text-base);
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+    text-decoration: none;
+  }
+
+  .qc-logo {
+    display: block;
+    width: auto;
+    height: 36px;
+  }
+
+  .qc-nav-links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .qc-nav-links a {
+    color: var(--color-text-base);
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-base);
+    text-decoration: none;
+    transition: color var(--transition-base);
+  }
+
+  .qc-nav-links a:hover {
+    color: var(--color-primary);
+  }
+
+  .qc-theme-switch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-bg-subtle);
+    cursor: pointer;
+    color: var(--color-text-muted);
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-sm);
+    user-select: none;
+    transition:
+      border-color var(--transition-base),
+      background var(--transition-base);
+  }
+
+  .qc-theme-switch .qc-theme-icon {
+    font-size: 1rem;
+    transition: color var(--transition-base);
+  }
+
+  .qc-theme-switch .qc-theme-icon {
+    color: var(--color-warning);
+  }
+
+  .qc-theme-switch input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  @media (max-width: 640px) {
+    .qc-navbar {
+      flex-wrap: wrap;
+      padding: var(--space-4);
+    }
+
+    .qc-nav-links {
+      order: 3;
+      width: 100%;
+      justify-content: center;
+      padding-top: var(--space-2);
+    }
+  }
+}
