@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuickCart Contact</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="./dist/output.css" />
+  </head>
+  <body class="contact-page">
+    <nav class="navbar" aria-label="Main Navigation">
+      <a href="./index.html" class="brand" aria-label="QuickCart Home">
+        <img src="../images/logo.svg" alt="QuickCart" class="logo" />
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./shop.html">Shop</a></li>
+        <li><a href="./cart.html">Cart</a></li>
+        <li><a href="./checkout.html">Checkout</a></li>
+        <li><a href="./contact.html">Contact</a></li>
+      </ul>
+
+      <label
+        class="theme-switch"
+        for="theme-toggle"
+        aria-label="Toggle dark mode"
+      >
+        <input type="checkbox" id="theme-toggle" />
+        <i class="fa-solid fa-sun theme-icon" aria-hidden="true"></i>
+      </label>
+    </nav>
+
+    <main>
+      <section class="contact-header" aria-label="Contact header">
+        <div class="contact-breadcrumb" aria-label="Breadcrumb">
+          <a href="./index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Contact</span>
+        </div>
+        <h1>Contact Us</h1>
+        <p>
+          Have a question about an order, product, or shipping? Reach out and
+          our support team will get back to you as quickly as possible.
+        </p>
+      </section>
+
+      <section class="contact-layout" aria-label="Contact details and form">
+        <section class="contact-card" aria-label="Contact form">
+          <h2>Send a Message</h2>
+          <form class="contact-form" aria-label="Contact form">
+            <div class="contact-grid">
+              <label>
+                Full Name
+                <input type="text" placeholder="John Doe" required />
+              </label>
+              <label>
+                Email Address
+                <input type="email" placeholder="john@example.com" required />
+              </label>
+            </div>
+
+            <label>
+              Subject
+              <input type="text" placeholder="How can we help?" required />
+            </label>
+
+            <label>
+              Message
+              <textarea
+                placeholder="Write your message here..."
+                required
+              ></textarea>
+            </label>
+
+            <button type="submit" class="contact-submit">Send Message</button>
+          </form>
+        </section>
+
+        <aside class="contact-card" aria-label="Business contact information">
+          <h2>Support Details</h2>
+          <div class="contact-info">
+            <article class="contact-info-item">
+              <h3>Address</h3>
+              <p>QuickCart HQ, 145 Market Street, San Diego, CA 92101</p>
+            </article>
+
+            <article class="contact-info-item">
+              <h3>Phone</h3>
+              <a href="tel:+15551234567">+1 (555) 123-4567</a>
+            </article>
+
+            <article class="contact-info-item">
+              <h3>Email</h3>
+              <a href="mailto:support@quickcart.com">support@quickcart.com</a>
+            </article>
+
+            <article class="contact-info-item">
+              <h3>Hours</h3>
+              <p>Mon - Fri: 9:00 AM - 6:00 PM (PST)</p>
+            </article>
+          </div>
+        </aside>
+      </section>
+
+      <section class="contact-map" aria-label="Location map">
+        <h2>Visit Our Office</h2>
+        <p>Map integration placeholder for future location embed.</p>
+        <div class="contact-map-frame">Interactive map coming soon</div>
+      </section>
+    </main>
+
+    <footer class="footer" aria-label="Site Footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>About</h3>
+          <p>
+            QuickCart is your go-to shopping platform for fast, easy, and
+            reliable service.
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h3>Links</h3>
+          <ul class="footer-links">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./shop.html">Shop</a></li>
+            <li><a href="./cart.html">Cart</a></li>
+            <li><a href="./checkout.html">Checkout</a></li>
+            <li><a href="./contact.html">Contact</a></li>
+            <li><a href="#">Privacy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3>Follow</h3>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"
+              ><i class="fa-brands fa-facebook"></i
+            ></a>
+            <a href="#" aria-label="Twitter"
+              ><i class="fa-brands fa-twitter"></i
+            ></a>
+            <a href="#" aria-label="Instagram"
+              ><i class="fa-brands fa-instagram"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 QuickCart. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
