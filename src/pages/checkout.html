@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuickCart Checkout</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="./dist/output.css" />
+  </head>
+  <body class="checkout-page">
+    <nav class="navbar" aria-label="Main Navigation">
+      <a href="./index.html" class="brand" aria-label="QuickCart Home">
+        <img src="../images/logo.svg" alt="QuickCart" class="logo" />
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <ul class="nav-links" id="nav-menu">
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./shop.html">Shop</a></li>
+        <li><a href="./cart.html">Cart</a></li>
+        <li><a href="./checkout.html">Checkout</a></li>
+        <li><a href="./account.html">Account</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+
+      <label
+        class="theme-switch"
+        for="theme-toggle"
+        aria-label="Toggle dark mode"
+      >
+        <input type="checkbox" id="theme-toggle" />
+        <i class="fa-solid fa-sun theme-icon" aria-hidden="true"></i>
+      </label>
+    </nav>
+
+    <main>
+      <section class="checkout-header" aria-label="Checkout Header">
+        <div class="checkout-breadcrumb" aria-label="Breadcrumb">
+          <a href="./index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="./cart.html">Cart</a>
+          <span aria-hidden="true">/</span>
+          <span>Checkout</span>
+        </div>
+        <h1>Checkout</h1>
+        <p>Complete your shipping and payment details to place your order.</p>
+      </section>
+
+      <section class="checkout-progress" aria-label="Checkout Progress">
+        <ol>
+          <li class="done"><span>1</span> Cart</li>
+          <li class="active"><span>2</span> Shipping</li>
+          <li><span>3</span> Payment</li>
+          <li><span>4</span> Confirm</li>
+        </ol>
+      </section>
+
+      <section class="checkout-layout" aria-label="Checkout Form and Summary">
+        <div class="checkout-content">
+          <section class="checkout-card" aria-label="Shipping Address">
+            <h2>Shipping Address</h2>
+            <form class="checkout-form" aria-label="Shipping address form">
+              <div class="form-grid form-grid-2">
+                <label>
+                  Full Name
+                  <input type="text" placeholder="John Doe" />
+                </label>
+                <label>
+                  Phone
+                  <input type="tel" placeholder="(555) 123-4567" />
+                </label>
+              </div>
+              <div class="form-grid">
+                <label>
+                  Address
+                  <input type="text" placeholder="123 Market Street" />
+                </label>
+              </div>
+              <div class="form-grid form-grid-3">
+                <label>
+                  City
+                  <input type="text" placeholder="San Diego" />
+                </label>
+                <label>
+                  State
+                  <input type="text" placeholder="CA" />
+                </label>
+                <label>
+                  ZIP Code
+                  <input type="text" placeholder="92101" />
+                </label>
+              </div>
+            </form>
+          </section>
+
+          <section class="checkout-card" aria-label="Shipping Method">
+            <h2>Shipping Method</h2>
+            <div
+              class="option-list"
+              role="radiogroup"
+              aria-label="Shipping methods"
+            >
+              <label class="option-row">
+                <input type="radio" name="shipping-method" checked />
+                <span>Standard (5-7 days)</span>
+                <strong>Free</strong>
+              </label>
+              <label class="option-row">
+                <input type="radio" name="shipping-method" />
+                <span>Express (2-3 days)</span>
+                <strong>$9.99</strong>
+              </label>
+              <label class="option-row">
+                <input type="radio" name="shipping-method" />
+                <span>Overnight</span>
+                <strong>$19.99</strong>
+              </label>
+            </div>
+          </section>
+
+          <section class="checkout-card" aria-label="Billing Address">
+            <h2>Billing Address</h2>
+            <div
+              class="option-list"
+              role="radiogroup"
+              aria-label="Billing options"
+            >
+              <label class="option-row">
+                <input type="radio" name="billing-option" checked />
+                <span>Same as shipping address</span>
+              </label>
+              <label class="option-row">
+                <input type="radio" name="billing-option" />
+                <span>Use a different billing address</span>
+              </label>
+            </div>
+          </section>
+
+          <section class="checkout-card" aria-label="Payment Method">
+            <h2>Payment Method</h2>
+            <form class="checkout-form" aria-label="Payment form">
+              <div class="form-grid">
+                <label>
+                  Cardholder Name
+                  <input type="text" placeholder="John Doe" />
+                </label>
+              </div>
+              <div class="form-grid">
+                <label>
+                  Card Number
+                  <input type="text" placeholder="1234 5678 9012 3456" />
+                </label>
+              </div>
+              <div class="form-grid form-grid-2">
+                <label>
+                  Expiry Date
+                  <input type="text" placeholder="MM/YY" />
+                </label>
+                <label>
+                  CVV
+                  <input type="text" placeholder="123" />
+                </label>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <aside class="checkout-summary" aria-label="Order Review">
+          <h2>Order Review</h2>
+          <ul class="summary-items" aria-label="Order items">
+            <li>
+              <span>1 x Wireless Earbuds Pro</span>
+              <strong>$79.99</strong>
+            </li>
+            <li>
+              <span>2 x Smart Watch Active</span>
+              <strong>$99.98</strong>
+            </li>
+            <li>
+              <span>1 x Bluetooth Speaker Mini</span>
+              <strong>$39.99</strong>
+            </li>
+          </ul>
+
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span>$219.96</span>
+          </div>
+          <div class="summary-row">
+            <span>Tax</span>
+            <span>$21.99</span>
+          </div>
+          <div class="summary-row">
+            <span>Shipping</span>
+            <span>Free</span>
+          </div>
+          <div class="summary-row summary-total">
+            <span>Total</span>
+            <span>$241.95</span>
+          </div>
+
+          <button type="button" class="confirm-btn">Confirm Order</button>
+          <a href="./cart.html" class="back-link">Back to Cart</a>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="footer" aria-label="Site Footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>About</h3>
+          <p>
+            QuickCart is your go-to shopping platform for fast, easy, and
+            reliable service.
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h3>Links</h3>
+          <ul class="footer-links">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./shop.html">Shop</a></li>
+            <li><a href="./cart.html">Cart</a></li>
+            <li><a href="./checkout.html">Checkout</a></li>
+            <li><a href="./account.html">Account</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Privacy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3>Follow</h3>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook"
+              ><i class="fa-brands fa-facebook"></i
+            ></a>
+            <a href="#" aria-label="Twitter"
+              ><i class="fa-brands fa-twitter"></i
+            ></a>
+            <a href="#" aria-label="Instagram"
+              ><i class="fa-brands fa-instagram"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 QuickCart. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

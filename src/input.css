@@ -5,6 +5,8 @@
 @import "./css/shop.css";
 @import "./css/product-detail.css";
 @import "./css/cart.css";
+@import "./css/checkout.css";
+@import "./css/account.css";
 
 @variant dark (&:where(.dark, .dark *));
 

@@ -175,7 +175,7 @@
   }
 
   .checkout-btn {
-    @apply mt-4 w-full rounded-md border-none px-4 py-3 text-sm font-bold cursor-pointer transition-colors;
+    @apply mt-4 w-full rounded-md border-none px-4 py-3 text-sm font-bold cursor-pointer transition-colors inline-flex items-center justify-center no-underline;
     background: var(--color-primary);
     color: var(--color-text-inverse);
   }
