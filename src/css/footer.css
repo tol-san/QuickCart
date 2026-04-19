@@ -77,9 +77,7 @@
   }
 
   .footer-bottom {
-    @apply text-center pt-6 border-t text-sm;
-    border-color: var(--color-primary);
-    border-width: 2px;
+    @apply text-center pt-6 text-sm;
     color: var(--color-text-muted);
   }
 
@@ -99,7 +97,6 @@
 
     .footer-bottom {
       @apply pt-4;
-      border-width: 2px;
     }
   }
 }
