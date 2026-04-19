@@ -1,0 +1,107 @@
+@layer components {
+  .privacy-page .navbar,
+  .privacy-page .footer {
+    width: 100%;
+  }
+
+  .privacy-page main {
+    width: min(100%, 1200px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .privacy-header {
+    @apply mb-8;
+  }
+
+  .privacy-breadcrumb {
+    @apply mb-3 flex items-center gap-2 text-sm;
+    color: var(--color-text-muted);
+  }
+
+  .privacy-breadcrumb a {
+    @apply no-underline transition-colors;
+    color: var(--color-text-muted);
+  }
+
+  .privacy-breadcrumb a:hover {
+    color: var(--color-accent);
+  }
+
+  .privacy-header h1 {
+    @apply mb-2;
+    color: var(--color-text-base);
+    font-size: clamp(1.75rem, 2vw + 1rem, 2.5rem);
+    letter-spacing: -0.02em;
+  }
+
+  .privacy-header p {
+    @apply m-0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-lg);
+    max-width: 65ch;
+  }
+
+  .privacy-content {
+    @apply flex flex-col gap-4;
+  }
+
+  .privacy-section {
+    @apply p-6;
+    background: var(--color-bg-base);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  .privacy-section h2 {
+    @apply m-0 mb-3 text-lg font-semibold;
+    color: var(--color-text-base);
+    font-family: var(--font-family-base);
+  }
+
+  .privacy-section p {
+    @apply m-0 text-base;
+    color: var(--color-text-muted);
+    line-height: 1.7;
+  }
+
+  .privacy-section p + p {
+    @apply mt-3;
+  }
+
+  .privacy-section ul {
+    @apply m-0 mt-3 pl-6 flex flex-col gap-2 text-sm;
+    color: var(--color-text-base);
+  }
+
+  .privacy-section a {
+    color: var(--color-accent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .privacy-section a:hover {
+    color: var(--color-accent-hover);
+  }
+
+  /* ---- Responsive ---- */
+  @media (max-width: 768px) {
+    .privacy-header {
+      @apply mb-5;
+    }
+
+    .privacy-section {
+      @apply p-5;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .privacy-section {
+      @apply p-4;
+    }
+
+    .privacy-section h2 {
+      @apply text-base;
+    }
+  }
+}

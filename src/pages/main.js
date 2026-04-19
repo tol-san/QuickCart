@@ -11,9 +11,6 @@ const syncThemeIcon = (enabled) => {
   if (!themeIcon) return;
   themeIcon.classList.toggle("fa-sun", !enabled);
   themeIcon.classList.toggle("fa-moon", enabled);
-  themeIcon.style.color = enabled
-    ? "var(--color-primary)"
-    : "var(--color-warning)";
 };
 
 syncThemeIcon(isDark);
