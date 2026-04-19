@@ -28,8 +28,10 @@
 
   .detail-main-image {
     @apply rounded-md border overflow-hidden;
-    border-color: var(--color-border);
+    border-color: var(--color-primary);
+    border-width: 4px;
     background: var(--color-bg-subtle);
+    box-shadow: var(--shadow-md);
   }
 
   .detail-main-image img {
@@ -44,34 +46,44 @@
   }
 
   .detail-thumbnails img {
-    @apply w-full rounded-md border;
+    @apply w-full rounded-md border transition-all cursor-pointer;
     height: 90px;
     object-fit: cover;
-    border-color: var(--color-border);
+    border-color: var(--color-primary);
+    border-width: 2px;
     background: var(--color-bg-subtle);
+  }
+
+  .detail-thumbnails img:hover {
+    border-color: var(--color-accent-gold);
+    transform: scale(1.05);
   }
 
   .detail-info {
-    @apply flex flex-col gap-4;
+    @apply flex flex-col gap-6;
   }
 
   .detail-tag {
-    @apply m-0 inline-block rounded-full px-3 py-1 text-sm font-bold;
+    @apply m-0 inline-block rounded-full px-4 py-2 text-sm font-bold;
     width: fit-content;
-    background: var(--color-bg-subtle);
-    color: var(--color-primary);
-    border: 1px solid var(--color-border);
+    background: var(--color-accent-gold);
+    color: var(--color-text-inverse);
+    border: 2px solid var(--color-accent-gold);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: var(--font-family-display);
   }
 
   .detail-info h1 {
     @apply m-0 font-bold;
     font-size: clamp(1.5rem, 1.5vw + 1rem, 2.25rem);
-    color: var(--color-text-base);
+    color: var(--color-primary);
+    letter-spacing: -1px;
   }
 
   .detail-rating {
     @apply flex items-center gap-1 text-sm;
-    color: var(--color-warning);
+    color: var(--color-accent-gold);
   }
 
   .detail-rating span {
@@ -81,11 +93,16 @@
 
   .detail-price {
     @apply flex items-center gap-3 flex-wrap;
+    padding: 12px;
+    border: 2px dashed var(--color-accent-gold);
+    border-radius: 4px;
+    background: rgba(184, 134, 11, 0.05);
   }
 
   .current-price {
     @apply text-3xl font-bold;
-    color: var(--color-primary);
+    color: var(--color-accent-gold);
+    font-family: "Courier New", monospace;
   }
 
   .old-price {
@@ -95,13 +112,18 @@
 
   .discount {
     @apply text-sm rounded-full px-3 py-1 font-bold;
-    background: var(--color-bg-subtle);
-    color: var(--color-success);
+    background: var(--color-secondary);
+    color: var(--color-text-inverse);
+    text-transform: uppercase;
+    font-size: 0.625rem;
+    letter-spacing: 0.5px;
   }
 
   .detail-meta {
-    @apply m-0 p-0 list-none flex flex-col gap-2;
+    @apply m-0 p-0 list-none flex flex-col gap-3;
     color: var(--color-text-base);
+    border-left: 3px solid var(--color-primary);
+    padding-left: 12px;
   }
 
   .detail-summary {
@@ -110,7 +132,7 @@
   }
 
   .detail-actions {
-    @apply flex items-end gap-3 flex-wrap;
+    @apply flex items-end gap-4 flex-wrap;
   }
 
   .qty-control {
@@ -120,48 +142,56 @@
 
   .qty-control select {
     @apply border rounded-md px-3 py-2;
-    border-color: var(--color-border);
+    border-color: var(--color-primary);
+    border-width: 2px;
     background: var(--color-bg-subtle);
     color: var(--color-text-base);
     min-width: 72px;
+    font-weight: 600;
+    cursor: pointer;
   }
 
   .detail-buy-btn {
-    @apply border-none rounded-md px-5 py-2.5 text-sm font-bold cursor-pointer;
+    @apply border-none rounded-md px-6 py-3 text-base font-bold cursor-pointer transition-all;
     background: var(--color-primary);
     color: var(--color-text-inverse);
-    transition: background var(--transition-base);
+    border: 2px solid var(--color-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-family: var(--font-family-display);
   }
 
   .detail-buy-btn:hover {
     background: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+    transform: scale(1.05);
   }
 
   .detail-wishlist-btn {
-    @apply border rounded-md px-5 py-2.5 text-sm font-bold cursor-pointer;
-    border-color: var(--color-border);
-    background: var(--color-bg-subtle);
-    color: var(--color-text-base);
-    transition: border-color var(--transition-base);
+    @apply border rounded-md px-6 py-3 text-base font-bold cursor-pointer transition-all;
+    border-color: var(--color-primary);
+    border-width: 2px;
+    background: transparent;
+    color: var(--color-primary);
   }
 
   .detail-wishlist-btn:hover {
-    border-color: var(--color-primary);
-    color: var(--color-primary);
+    background: var(--color-primary);
+    color: var(--color-text-inverse);
   }
 
   .detail-description,
   .detail-reviews,
   .detail-related {
-    @apply py-6;
-    border-top: 1px solid var(--color-border);
+    @apply py-8;
+    border-top: 3px solid var(--color-primary);
   }
 
   .detail-description h2,
   .detail-reviews h2,
   .detail-related h2 {
-    @apply m-0 mb-4 text-xl font-bold;
-    color: var(--color-text-base);
+    @apply m-0 mb-6 text-2xl font-bold;
+    color: var(--color-primary);
   }
 
   .detail-description p {
@@ -181,13 +211,15 @@
 
   .review-card {
     @apply border rounded-md p-4;
-    border-color: var(--color-border);
+    border-color: var(--color-primary);
+    border-width: 2px;
     background: var(--color-bg-subtle);
   }
 
   .review-card h3 {
     @apply m-0 mb-2 text-base font-bold;
-    color: var(--color-text-base);
+    color: var(--color-primary);
+    font-family: var(--font-family-display);
   }
 
   .review-card p {
@@ -197,16 +229,20 @@
 
   .review-card span {
     @apply text-sm font-bold;
-    color: var(--color-primary);
+    color: var(--color-accent-gold);
   }
 
   .related-header {
-    @apply flex items-center justify-between gap-3 mb-4;
+    @apply flex items-center justify-between gap-3 mb-6;
   }
 
   .related-header a {
-    @apply no-underline text-sm font-bold;
+    @apply no-underline text-base font-bold transition-colors;
     color: var(--color-primary);
+  }
+
+  .related-header a:hover {
+    color: var(--color-accent-gold);
   }
 
   .related-grid {
@@ -215,9 +251,15 @@
   }
 
   .related-card {
-    @apply border rounded-md overflow-hidden p-3;
-    border-color: var(--color-border);
+    @apply border rounded-md overflow-hidden p-3 transition-all;
+    border-color: var(--color-primary);
+    border-width: 2px;
     background: var(--color-bg-subtle);
+  }
+
+  .related-card:hover {
+    border-color: var(--color-accent-gold);
+    transform: translateY(-2px);
   }
 
   .related-card img {
@@ -228,12 +270,13 @@
 
   .related-card h3 {
     @apply m-0 mt-3 text-sm font-bold;
-    color: var(--color-text-base);
+    color: var(--color-primary);
+    font-family: var(--font-family-display);
   }
 
   .related-card p {
     @apply m-0 mt-1 text-sm font-bold;
-    color: var(--color-primary);
+    color: var(--color-accent-gold);
   }
 
   @media (max-width: 768px) {
@@ -259,6 +302,10 @@
       @apply py-2;
     }
 
+    .detail-info {
+      @apply gap-4;
+    }
+
     .detail-main-image img {
       height: 280px;
     }
@@ -274,6 +321,12 @@
     .detail-actions button,
     .qty-control select {
       @apply w-full;
+    }
+
+    .detail-description,
+    .detail-reviews,
+    .detail-related {
+      @apply py-6;
     }
 
     .reviews-grid,

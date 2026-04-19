@@ -12,7 +12,7 @@
   }
 
   .cart-breadcrumb {
-    @apply mb-2 flex items-center gap-2 text-sm;
+    @apply mb-4 flex items-center gap-2 text-sm;
     color: var(--color-text-muted);
   }
 
@@ -27,8 +27,9 @@
 
   .cart-header h1 {
     @apply mb-2 font-bold;
-    color: var(--color-text-base);
+    color: var(--color-primary);
     font-size: clamp(1.75rem, 2vw + 1rem, 2.5rem);
+    letter-spacing: -1px;
   }
 
   .cart-header p {
@@ -46,11 +47,17 @@
   }
 
   .cart-item-card {
-    @apply grid gap-4 border rounded-md p-4;
+    @apply grid gap-4 border rounded-md p-4 transition-all;
     grid-template-columns: 112px minmax(0, 1fr) auto;
     background: var(--color-bg-subtle);
-    border-color: var(--color-border);
+    border-color: var(--color-primary);
+    border-width: 3px;
     box-shadow: var(--shadow-sm);
+  }
+
+  .cart-item-card:hover {
+    border-color: var(--color-accent-gold);
+    box-shadow: var(--shadow-md);
   }
 
   .cart-item-card img {
@@ -58,15 +65,17 @@
     width: 112px;
     height: 112px;
     object-fit: cover;
+    border: 2px solid var(--color-primary);
   }
 
   .cart-item-content {
-    @apply flex flex-col gap-1;
+    @apply flex flex-col gap-2;
   }
 
   .cart-item-content h2 {
     @apply m-0 text-lg font-bold;
-    color: var(--color-text-base);
+    color: var(--color-primary);
+    font-family: var(--font-family-display);
   }
 
   .cart-item-meta {
@@ -76,7 +85,8 @@
 
   .cart-item-price {
     @apply m-0 text-base font-bold;
-    color: var(--color-primary);
+    color: var(--color-accent-gold);
+    font-family: "Courier New", monospace;
   }
 
   .cart-item-actions {
@@ -85,17 +95,19 @@
 
   .qty-group {
     @apply inline-flex items-center rounded-md border;
-    border-color: var(--color-border);
+    border-color: var(--color-primary);
+    border-width: 2px;
     background: var(--color-bg-base);
   }
 
   .qty-group button {
-    @apply border-none bg-transparent text-base font-bold px-3 py-2 cursor-pointer transition-colors;
+    @apply border-none bg-transparent text-base font-bold px-3 py-2 cursor-pointer transition-all;
     color: var(--color-text-base);
   }
 
   .qty-group button:hover {
     color: var(--color-primary);
+    background: rgba(234, 88, 12, 0.05);
   }
 
   .qty-group span {
@@ -106,6 +118,7 @@
   .cart-remove-btn {
     @apply border-none bg-transparent p-0 text-sm cursor-pointer transition-colors;
     color: var(--color-error);
+    font-weight: 600;
   }
 
   .cart-remove-btn:hover {
@@ -114,34 +127,40 @@
 
   .cart-item-subtotal {
     @apply m-0 text-lg font-bold self-start;
-    color: var(--color-text-base);
+    color: var(--color-accent-gold);
+    font-family: "Courier New", monospace;
   }
 
   .cart-summary {
     @apply rounded-md border p-5 h-fit sticky;
     top: var(--space-8);
-    background: var(--color-bg-subtle);
-    border-color: var(--color-border);
-    box-shadow: var(--shadow-sm);
+    background: rgba(184, 134, 11, 0.1);
+    border-color: var(--color-accent-gold);
+    border-width: 3px;
+    box-shadow: var(--shadow-md);
   }
 
   .cart-summary h2 {
     @apply m-0 mb-4 text-xl font-bold;
-    color: var(--color-text-base);
+    color: var(--color-accent-gold);
+    font-family: var(--font-family-display);
   }
 
   .summary-row {
-    @apply flex items-center justify-between py-2 text-sm;
+    @apply flex items-center justify-between py-3 text-sm border-b;
     color: var(--color-text-base);
+    border-color: rgba(184, 134, 11, 0.2);
   }
 
   .summary-total {
-    @apply mt-2 pt-3 border-t text-base font-bold;
-    border-color: var(--color-border);
+    @apply mt-4 pt-4 border-t text-lg font-bold;
+    border-color: var(--color-accent-gold);
+    color: var(--color-accent-gold);
+    font-family: "Courier New", monospace;
   }
 
   .promo-form {
-    @apply mt-4 flex flex-col gap-2;
+    @apply mt-5 flex flex-col gap-3;
   }
 
   .promo-form label {
@@ -154,9 +173,10 @@
   }
 
   .promo-input-row input {
-    @apply flex-1 rounded-md border px-3 py-2 text-sm outline-none;
+    @apply flex-1 rounded-md border px-3 py-2 text-sm outline-none transition-all;
     background: var(--color-bg-base);
-    border-color: var(--color-border);
+    border-color: var(--color-primary);
+    border-width: 2px;
     color: var(--color-text-base);
   }
 
@@ -165,23 +185,30 @@
   }
 
   .promo-input-row button {
-    @apply rounded-md border-none px-4 py-2 text-sm font-bold cursor-pointer transition-colors;
+    @apply rounded-md border-none px-4 py-2 text-sm font-bold cursor-pointer transition-all;
     background: var(--color-primary);
     color: var(--color-text-inverse);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
   }
 
   .promo-input-row button:hover {
     background: var(--color-primary-hover);
+    transform: scale(1.05);
   }
 
   .checkout-btn {
-    @apply mt-4 w-full rounded-md border-none px-4 py-3 text-sm font-bold cursor-pointer transition-colors inline-flex items-center justify-center no-underline;
+    @apply mt-5 w-full rounded-md border-none px-4 py-3 text-base font-bold cursor-pointer transition-all inline-flex items-center justify-center no-underline;
     background: var(--color-primary);
     color: var(--color-text-inverse);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-family: var(--font-family-display);
   }
 
   .checkout-btn:hover {
     background: var(--color-primary-hover);
+    transform: scale(1.02);
   }
 
   .continue-link {
@@ -202,6 +229,7 @@
     .cart-item-card {
       @apply p-3;
       grid-template-columns: 88px minmax(0, 1fr);
+      border-width: 2px;
     }
 
     .cart-item-card img {
@@ -226,6 +254,10 @@
       @apply text-base;
     }
 
+    .cart-header {
+      @apply mb-5;
+    }
+
     .cart-item-card {
       @apply gap-3;
       grid-template-columns: minmax(0, 1fr);
@@ -243,7 +275,11 @@
     }
 
     .cart-item-actions {
-      @apply justify-between;
+      @apply justify-between gap-3;
+    }
+
+    .qty-group {
+      @apply w-full justify-between;
     }
 
     .promo-input-row {

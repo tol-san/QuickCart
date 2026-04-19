@@ -12,7 +12,7 @@
   }
 
   .checkout-breadcrumb {
-    @apply mb-2 flex items-center gap-2 text-sm;
+    @apply mb-4 flex items-center gap-2 text-sm;
     color: var(--color-text-muted);
   }
 
@@ -27,8 +27,9 @@
 
   .checkout-header h1 {
     @apply mb-2 font-bold;
-    color: var(--color-text-base);
+    color: var(--color-primary);
     font-size: clamp(1.75rem, 2vw + 1rem, 2.5rem);
+    letter-spacing: -1px;
   }
 
   .checkout-header p {
@@ -39,45 +40,49 @@
   .checkout-progress {
     @apply mb-6 rounded-md border p-4;
     background: var(--color-bg-subtle);
-    border-color: var(--color-border);
+    border-color: var(--color-primary);
+    border-width: 2px;
+    box-shadow: var(--shadow-sm);
   }
 
   .checkout-progress ol {
-    @apply m-0 p-0 list-none grid gap-2;
+    @apply m-0 p-0 list-none grid gap-3;
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .checkout-progress li {
-    @apply flex items-center gap-2 text-sm rounded-md px-2 py-2;
+    @apply flex items-center gap-2 text-sm rounded-md px-3 py-3 transition-all;
     color: var(--color-text-muted);
     background: var(--color-bg-base);
+    border: 2px solid var(--color-border);
   }
 
   .checkout-progress li span {
     @apply inline-flex items-center justify-center rounded-full text-xs font-bold;
-    width: 22px;
-    height: 22px;
+    width: 28px;
+    height: 28px;
     color: var(--color-text-base);
     background: var(--color-bg-subtle);
-    border: 1px solid var(--color-border);
+    border: 2px solid var(--color-primary);
+    font-family: var(--font-family-display);
   }
 
   .checkout-progress li.done,
   .checkout-progress li.active {
     color: var(--color-text-base);
-    border: 1px solid var(--color-border);
+    border: 2px solid var(--color-primary);
   }
 
   .checkout-progress li.done span {
     color: var(--color-text-inverse);
-    background: var(--color-primary);
-    border-color: var(--color-primary);
+    background: var(--color-secondary);
+    border-color: var(--color-secondary);
   }
 
   .checkout-progress li.active span {
     color: var(--color-text-inverse);
-    background: var(--color-info);
-    border-color: var(--color-info);
+    background: var(--color-primary);
+    border-color: var(--color-primary);
   }
 
   .checkout-layout {
@@ -92,17 +97,19 @@
   .checkout-card {
     @apply rounded-md border p-5;
     background: var(--color-bg-subtle);
-    border-color: var(--color-border);
+    border-color: var(--color-primary);
+    border-width: 3px;
     box-shadow: var(--shadow-sm);
   }
 
   .checkout-card h2 {
     @apply m-0 mb-4 text-xl font-bold;
-    color: var(--color-text-base);
+    color: var(--color-primary);
+    font-family: var(--font-family-display);
   }
 
   .checkout-form {
-    @apply flex flex-col gap-3;
+    @apply flex flex-col gap-4;
   }
 
   .form-grid {
@@ -124,9 +131,10 @@
   }
 
   .checkout-form input {
-    @apply rounded-md border px-3 py-2 text-sm outline-none;
+    @apply rounded-md border px-3 py-2 text-sm outline-none transition-all;
     background: var(--color-bg-base);
-    border-color: var(--color-border);
+    border-color: var(--color-primary);
+    border-width: 2px;
     color: var(--color-text-base);
   }
 
@@ -134,15 +142,26 @@
     color: var(--color-text-muted);
   }
 
+  .checkout-form input:focus {
+    border-color: var(--color-accent-gold);
+    box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.1);
+  }
+
   .option-list {
     @apply flex flex-col gap-2;
   }
 
   .option-row {
-    @apply flex items-center gap-3 rounded-md border px-3 py-3 text-sm cursor-pointer;
+    @apply flex items-center gap-3 rounded-md border px-3 py-3 text-sm cursor-pointer transition-all;
     background: var(--color-bg-base);
-    border-color: var(--color-border);
+    border-color: var(--color-primary);
+    border-width: 2px;
     color: var(--color-text-base);
+  }
+
+  .option-row:hover {
+    border-color: var(--color-accent-gold);
+    background: rgba(184, 134, 11, 0.05);
   }
 
   .option-row input {
@@ -151,24 +170,28 @@
 
   .option-row strong {
     @apply ml-auto;
-    color: var(--color-primary);
+    color: var(--color-accent-gold);
+    font-family: "Courier New", monospace;
   }
 
   .checkout-summary {
     @apply rounded-md border p-5 h-fit sticky;
     top: var(--space-8);
-    background: var(--color-bg-subtle);
-    border-color: var(--color-border);
-    box-shadow: var(--shadow-sm);
+    background: rgba(184, 134, 11, 0.1);
+    border-color: var(--color-accent-gold);
+    border-width: 3px;
+    box-shadow: var(--shadow-md);
   }
 
   .checkout-summary h2 {
     @apply m-0 mb-4 text-xl font-bold;
-    color: var(--color-text-base);
+    color: var(--color-accent-gold);
+    font-family: var(--font-family-display);
   }
 
   .summary-items {
-    @apply list-none m-0 p-0 mb-3 flex flex-col gap-2;
+    @apply list-none m-0 p-0 mb-3 flex flex-col gap-3 pb-3 border-b;
+    border-color: rgba(184, 134, 11, 0.2);
   }
 
   .summary-items li {
@@ -178,27 +201,34 @@
 
   .summary-items li strong {
     @apply whitespace-nowrap;
-    color: var(--color-primary);
+    color: var(--color-accent-gold);
+    font-family: "Courier New", monospace;
   }
 
   .summary-row {
-    @apply flex items-center justify-between py-2 text-sm;
+    @apply flex items-center justify-between py-3 text-sm border-b;
     color: var(--color-text-base);
+    border-color: rgba(184, 134, 11, 0.2);
   }
 
   .summary-total {
-    @apply mt-2 pt-3 border-t text-base font-bold;
-    border-color: var(--color-border);
+    @apply mt-4 pt-4 text-lg font-bold;
+    color: var(--color-accent-gold);
+    font-family: "Courier New", monospace;
   }
 
   .confirm-btn {
-    @apply mt-4 w-full rounded-md border-none px-4 py-3 text-sm font-bold cursor-pointer transition-colors;
+    @apply mt-5 w-full rounded-md border-none px-4 py-3 text-base font-bold cursor-pointer transition-all;
     background: var(--color-primary);
     color: var(--color-text-inverse);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-family: var(--font-family-display);
   }
 
   .confirm-btn:hover {
     background: var(--color-primary-hover);
+    transform: scale(1.02);
   }
 
   .back-link {
@@ -235,9 +265,22 @@
       @apply text-base;
     }
 
+    .checkout-header {
+      @apply mb-4;
+    }
+
     .checkout-progress ol {
       @apply gap-2;
       grid-template-columns: minmax(0, 1fr);
+    }
+
+    .checkout-progress li {
+      @apply text-xs;
+    }
+
+    .checkout-progress li span {
+      width: 24px;
+      height: 24px;
     }
 
     .form-grid-2,

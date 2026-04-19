@@ -17,7 +17,7 @@
   }
 
   .shop-breadcrumb {
-    @apply mb-2 flex items-center gap-2 text-sm;
+    @apply mb-4 flex items-center gap-2 text-sm;
     color: var(--color-text-muted);
   }
 
@@ -32,8 +32,9 @@
 
   .shop-header h1 {
     @apply mb-2 font-bold;
-    color: var(--color-text-base);
+    color: var(--color-primary);
     font-size: clamp(1.75rem, 2vw + 1rem, 2.5rem);
+    letter-spacing: -1px;
   }
 
   .shop-header p {
@@ -48,8 +49,15 @@
   .shop-search {
     @apply flex items-center gap-2 px-4 py-3 rounded-md border flex-1 min-w-64;
     background: var(--color-bg-subtle);
-    border-color: var(--color-border);
+    border-color: var(--color-primary);
+    border-width: 2px;
     color: var(--color-text-muted);
+    transition: all var(--transition-base);
+  }
+
+  .shop-search:focus-within {
+    border-color: var(--color-accent-gold);
+    box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.1);
   }
 
   .shop-search input {
@@ -62,7 +70,7 @@
   }
 
   .shop-sort {
-    @apply flex items-center gap-2;
+    @apply flex items-center gap-3;
   }
 
   .shop-sort label {
@@ -73,8 +81,10 @@
   .shop-sort select {
     @apply px-3 py-2 rounded-md border text-sm;
     background: var(--color-bg-subtle);
-    border-color: var(--color-border);
+    border-color: var(--color-primary);
+    border-width: 2px;
     color: var(--color-text-base);
+    cursor: pointer;
   }
 
   .shop-layout {
@@ -89,21 +99,22 @@
   .filter-card {
     @apply p-4 rounded-md border transition-all;
     background: var(--color-bg-subtle);
-    border-color: var(--color-border);
+    border-color: var(--color-primary);
+    border-width: 2px;
     box-shadow: var(--shadow-sm);
     transition-duration: 220ms;
     transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .filter-card:hover {
-    @apply -translate-y-0.5;
-    border-color: var(--color-primary);
+    border-color: var(--color-accent-gold);
     box-shadow: var(--shadow-md);
   }
 
   .filter-card h2 {
     @apply m-0 mb-3 text-base font-bold;
     color: var(--color-text-base);
+    font-family: var(--font-family-display);
   }
 
   .filter-price {
@@ -145,16 +156,17 @@
   .shop-product-card {
     @apply border rounded-md overflow-hidden relative transition-all flex flex-col;
     background: var(--color-bg-subtle);
-    border-color: var(--color-border);
+    border-color: var(--color-primary);
+    border-width: 3px;
     box-shadow: var(--shadow-sm);
     transition-duration: 220ms;
     transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .shop-product-card:hover {
-    @apply -translate-y-1;
-    box-shadow: 0 10px 20px rgba(34, 197, 94, 0.18);
-    border-color: var(--color-primary);
+    box-shadow: 0 10px 20px rgba(234, 88, 12, 0.15);
+    border-color: var(--color-accent-gold);
+    transform: translateY(-4px) rotate(1deg);
   }
 
   .shop-product-card:hover .shop-product-content h3 {
@@ -176,12 +188,14 @@
     margin-right: 0.75rem;
     transition-duration: 220ms;
     transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    border: 2px solid var(--color-primary);
+    font-weight: 700;
   }
 
   .shop-product-card .product-buy-btn:hover {
     background: var(--color-primary-hover);
-    box-shadow: none;
-    transform: none;
+    border-color: var(--color-primary-hover);
+    transform: scale(1.05);
   }
 
   .shop-product-card img {
@@ -190,19 +204,22 @@
     object-fit: cover;
     transition-duration: 220ms;
     transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    filter: saturate(0.95);
   }
 
   .shop-product-card:hover img {
-    @apply brightness-95;
+    @apply brightness-110 saturate-100;
   }
 
   .shop-product-content {
-    @apply flex flex-col gap-2 p-4;
+    @apply flex flex-col gap-3 p-4;
   }
 
   .shop-product-content h3 {
     @apply m-0 text-base font-bold;
     color: var(--color-text-base);
+    font-family: var(--font-family-display);
+    transition: color var(--transition-base);
   }
 
   .shop-product-meta {
@@ -211,7 +228,8 @@
 
   .shop-product-price {
     @apply text-lg font-bold;
-    color: var(--color-primary);
+    color: var(--color-accent-gold);
+    font-family: "Courier New", monospace;
   }
 
   .shop-product-old-price {
@@ -221,7 +239,7 @@
 
   .shop-product-rating {
     @apply flex items-center gap-1 text-sm;
-    color: var(--color-warning);
+    color: var(--color-accent-gold);
   }
 
   .shop-product-rating span {
@@ -234,11 +252,13 @@
   }
 
   .page-btn {
-    @apply inline-flex items-center justify-center px-3 py-2 rounded-md border no-underline text-sm transition-colors;
+    @apply inline-flex items-center justify-center px-3 py-2 rounded-md border no-underline text-sm transition-all;
     background: var(--color-bg-subtle);
-    border-color: var(--color-border);
+    border-color: var(--color-primary);
     color: var(--color-text-base);
     min-width: 38px;
+    border-width: 2px;
+    font-weight: 600;
     transition-duration: 220ms;
     transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -246,7 +266,7 @@
   .page-btn:hover {
     background: var(--color-bg-base);
     box-shadow: var(--shadow-sm);
-    border-color: var(--color-primary);
+    border-color: var(--color-accent-gold);
     color: var(--color-primary);
   }
 
@@ -297,11 +317,15 @@
     }
 
     .shop-sort {
-      @apply w-full justify-between;
+      @apply w-full flex-col items-stretch;
     }
 
     .shop-sort select {
       @apply flex-1;
+    }
+
+    .shop-sort label {
+      @apply text-xs;
     }
 
     .shop-filters {
@@ -312,8 +336,12 @@
       @apply grid-cols-1;
     }
 
+    .shop-product-card {
+      max-width: 100%;
+    }
+
     .shop-product-card img {
-      height: 170px;
+      height: 190px;
     }
   }
 

@@ -2,7 +2,8 @@
   .footer {
     @apply mt-auto p-8 border-t;
     background: var(--color-bg-subtle);
-    border-color: var(--color-border);
+    border-color: var(--color-primary);
+    border-width: 3px;
     color: var(--color-text-base);
   }
 
@@ -13,7 +14,8 @@
 
   .footer-section h3 {
     @apply m-0 mb-4 text-lg font-bold;
-    color: var(--color-text-base);
+    color: var(--color-primary);
+    font-family: var(--font-family-display);
   }
 
   .footer-section p {
@@ -27,38 +29,57 @@
   }
 
   .footer-links li {
-    @apply mb-2;
+    @apply mb-3;
   }
 
   .footer-links a {
-    @apply no-underline text-base transition-colors;
+    @apply no-underline text-base transition-all relative;
     color: var(--color-text-muted);
+    display: inline-block;
+  }
+
+  .footer-links a::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--color-primary);
+    transition: width var(--transition-base);
   }
 
   .footer-links a:hover {
     color: var(--color-primary);
   }
 
+  .footer-links a:hover::after {
+    width: 100%;
+  }
+
   .social-links {
-    @apply flex gap-4;
+    @apply flex gap-3;
   }
 
   .social-links a {
-    @apply inline-flex items-center justify-center w-9 h-9 rounded-full transition-all;
-    background: var(--color-bg-base);
-    color: var(--color-text-base);
-    border: 1px solid var(--color-border);
+    @apply inline-flex items-center justify-center w-10 h-10 rounded-md transition-all;
+    background: transparent;
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+    font-weight: 700;
+    font-size: 1.125rem;
   }
 
   .social-links a:hover {
-    @apply text-white;
     background: var(--color-primary);
-    border-color: var(--color-primary);
+    color: var(--color-text-inverse);
+    transform: rotate(5deg) scale(1.1);
   }
 
   .footer-bottom {
-    @apply text-center pt-8 border-t text-sm;
-    border-color: var(--color-border);
+    @apply text-center pt-6 border-t text-sm;
+    border-color: var(--color-primary);
+    border-width: 2px;
     color: var(--color-text-muted);
   }
 
@@ -69,6 +90,7 @@
   @media (max-width: 640px) {
     .footer {
       @apply p-4;
+      border-width: 2px;
     }
 
     .footer-content {
@@ -77,6 +99,7 @@
 
     .footer-bottom {
       @apply pt-4;
+      border-width: 2px;
     }
   }
 }
